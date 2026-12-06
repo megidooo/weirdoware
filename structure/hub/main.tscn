@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://sishg67fyh6m"]
+
+[ext_resource type="Script" uid="uid://b183boe87cklp" path="res://structure/hub/start.gd" id="1_podne"]
+[ext_resource type="Shader" uid="uid://dkrp12kwplfa3" path="res://structure/hub/Titre.gdshader" id="2_k2u8e"]
+[ext_resource type="Shader" uid="uid://b7plys4pyitsr" path="res://structure/hub/tunnel.gdshader" id="3_2m3k6"]
+[ext_resource type="Texture2D" uid="uid://ys0u1afbmv27" path="res://structure/hub/logo.png" id="3_podne"]
+[ext_resource type="Texture2D" uid="uid://djghu5aow0ggv" path="res://structure/hub/patternchewinggum.png" id="4_2m3k6"]
+[ext_resource type="PackedScene" uid="uid://djp1xxkvcwtaf" path="res://structure/hub/logo.scn" id="5_podne"]
+
+[sub_resource type="Environment" id="Environment_podne"]
+background_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_podne"]
+shader = ExtResource("3_2m3k6")
+shader_parameter/time_scale = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_60hig"]
+shader = ExtResource("2_k2u8e")
+
+[node name="Main" type="Node3D" unique_id=791874292]
+script = ExtResource("1_podne")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=261198688]
+environment = SubResource("Environment_podne")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=755991022]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 43.870995, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=54209882]
+layer = -2
+
+[node name="Patternchewinggum" type="Sprite2D" parent="CanvasLayer" unique_id=901274379]
+visible = false
+z_index = -1
+texture_repeat = 2
+position = Vector2(-40, 328.99988)
+rotation = -0.24539363
+scale = Vector2(0.35841578, 0.35841578)
+texture = ExtResource("4_2m3k6")
+region_enabled = true
+region_rect = Rect2(-5286.706, -5043.041, 15375.067, 11380.337)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1419173970]
+material = SubResource("ShaderMaterial_podne")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Sprite2D" parent="CanvasLayer" unique_id=682849082]
+visible = false
+material = SubResource("ShaderMaterial_60hig")
+position = Vector2(566, 273)
+scale = Vector2(0.67525774, 0.67525774)
+texture = ExtResource("3_podne")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1886279103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.451168, 0)
+light_energy = 4.2
+light_size = 0.26
+omni_range = 69.03897
+
+[node name="logo" parent="." unique_id=397691958 instance=ExtResource("5_podne")]

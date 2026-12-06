@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://2mfpfer1m77x"]
+
+[ext_resource type="Script" uid="uid://cab88xoabvw11" path="res://structure/Interface/timer_ui.gd" id="1_kvrq0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvrq0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ov16u"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="InterfaceJeu" type="CanvasLayer" unique_id=719434764]
+script = ExtResource("1_kvrq0")
+
+[node name="Barre" type="ProgressBar" parent="." unique_id=521103012]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_kvrq0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ov16u")
+show_percentage = false

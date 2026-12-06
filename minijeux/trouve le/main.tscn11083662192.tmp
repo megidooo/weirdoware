@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d4hyuxhw4flon"]
+
+[ext_resource type="Script" uid="uid://cylucjlg4qhgh" path="res://minijeux/trouve le/trouvele.gd" id="1_wtnqu"]
+[ext_resource type="Texture2D" uid="uid://ebhlg1ami6xt" path="res://minijeux/trouve le/motifs.png" id="2_fs0cs"]
+[ext_resource type="Script" uid="uid://bmrb5j6vv7cd6" path="res://minijeux/trouve le/ballSpawner.gd" id="2_wtnqu"]
+[ext_resource type="Texture2D" uid="uid://4utma35tswhb" path="res://minijeux/trouve le/portraits/bramien.png" id="4_42q1n"]
+[ext_resource type="Texture2D" uid="uid://f4rmwdwt3ipi" path="res://minijeux/trouve le/portraits/brosepg.png" id="5_vpsmu"]
+[ext_resource type="Texture2D" uid="uid://sdbwipm2y18f" path="res://minijeux/trouve le/portraits/groseph.png" id="6_wsakq"]
+[ext_resource type="Texture2D" uid="uid://bs282judqhq5u" path="res://minijeux/trouve le/portraits/sbraamien.png" id="7_7vwqk"]
+
+[node name="Main" type="Node2D" unique_id=386032000 node_paths=PackedStringArray("zoin")]
+script = ExtResource("1_wtnqu")
+zoin = NodePath("Node2D")
+durees = [5.28, 5.0, 3]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1832673062]
+texture_repeat = 2
+position = Vector2(510, 320)
+scale = Vector2(0.7302433, 0.76522064)
+texture = ExtResource("2_fs0cs")
+region_enabled = true
+region_rect = Rect2(-12822, -9184, 27892, 21024)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1835808046 node_paths=PackedStringArray("mini_jeu")]
+script = ExtResource("2_wtnqu")
+mini_jeu = NodePath("..")
+cible_texture = ExtResource("4_42q1n")
+autres_textures = Array[Texture2D]([ExtResource("5_vpsmu"), ExtResource("6_wsakq"), ExtResource("7_7vwqk")])
+rayon = 40.0
+vitesse = 100.0

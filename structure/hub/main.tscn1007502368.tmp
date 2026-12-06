@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://sishg67fyh6m"]
+
+[ext_resource type="Script" uid="uid://cfybtuojwr4lj" path="res://structure/game_manager.gd" id="1_pw3la"]
+[ext_resource type="Shader" uid="uid://dkrp12kwplfa3" path="res://structure/hub/Titre.gdshader" id="2_k2u8e"]
+[ext_resource type="Texture2D" uid="uid://ys0u1afbmv27" path="res://structure/hub/logo.png" id="3_podne"]
+[ext_resource type="Texture2D" uid="uid://djghu5aow0ggv" path="res://structure/hub/patternchewinggum.png" id="4_2m3k6"]
+[ext_resource type="Texture2D" uid="uid://bl6vmnxpv1thi" path="res://structure/hub/pngtree-strong-human-heart-cartoon-healthy-organ-illustration-png-image_20736540.png" id="4_podne"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_60hig"]
+shader = ExtResource("2_k2u8e")
+
+[node name="Main" type="Node3D" unique_id=791874292]
+script = ExtResource("1_pw3la")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=54209882]
+layer = -2
+
+[node name="Logo" type="Sprite2D" parent="CanvasLayer" unique_id=682849082]
+material = SubResource("ShaderMaterial_60hig")
+position = Vector2(566, 273)
+scale = Vector2(0.67525774, 0.67525774)
+texture = ExtResource("3_podne")
+
+[node name="PngtreeStrongHumanHeartCartoonHealthyOrganIllustrationPngImage20736540" type="Sprite2D" parent="CanvasLayer" unique_id=214340799]
+position = Vector2(71.99999, 583)
+scale = Vector2(0.043199997, 0.043199997)
+texture = ExtResource("4_podne")
+
+[node name="Patternchewinggum" type="Sprite2D" parent="CanvasLayer" unique_id=901274379]
+z_index = -1
+texture_repeat = 2
+position = Vector2(-40, 328.99988)
+rotation = -0.24539362
+scale = Vector2(0.35841578, 0.35841578)
+texture = ExtResource("4_2m3k6")
+region_enabled = true
+region_rect = Rect2(-5286.706, -5043.041, 15375.067, 11380.337)
