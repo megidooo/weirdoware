@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://daub448ftvcr3"]
+
+[ext_resource type="Script" uid="uid://b7oy3w0vcr8rj" path="res://minijeux/wardo/wardo.gd" id="1_rw6ef"]
+[ext_resource type="Texture2D" uid="uid://d0oc5ebry8rqr" path="res://minijeux/wardo/SNES - Super Mario World - Playable Characters - Mario.png" id="2_65ch0"]
+[ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="3_ssr04"]
+[ext_resource type="Texture2D" uid="uid://vr65iepndyov" path="res://minijeux/wardo/sprites/block.png" id="4_wffc1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssr04"]
+size = Vector2(15, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssr04"]
+radius = 67.11929
+
+[node name="Node2D" type="Node2D" unique_id=850562811]
+script = ExtResource("1_rw6ef")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=92622855]
+
+[node name="SnesSuperMarioWorldPlayableCharactersMario" type="Sprite2D" parent="Area2D" unique_id=169202304]
+position = Vector2(385, 431)
+scale = Vector2(8.7, 8.7)
+texture = ExtResource("2_65ch0")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1642814106]
+position = Vector2(385, 431)
+scale = Vector2(8.7, 8.7)
+shape = SubResource("RectangleShape2D_ssr04")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=757504178]
+position = Vector2(371, 115)
+
+[node name="Icon" type="Sprite2D" parent="Area2D2" unique_id=1028550517]
+texture = ExtResource("3_ssr04")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=335074682]
+shape = SubResource("CircleShape2D_ssr04")
+
+[node name="Block" type="Sprite2D" parent="." unique_id=738654915]
+position = Vector2(46, 598)
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("4_wffc1")

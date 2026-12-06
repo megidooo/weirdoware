@@ -4,9 +4,7 @@ extends MiniJeu
 
 
 func _ready() -> void:
-
 	# Le button declenche la victoire
-	
 	$Button.pressed.connect(func():
 		if resoudre():
 			anim_victoire()
