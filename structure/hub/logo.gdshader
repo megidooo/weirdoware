@@ -13,8 +13,8 @@ void vertex() {
 
 void fragment() {
 vec3 col = pal(floor(500.*local_pos.z+TIME)*0.5);
-col = mix(col,vec3(1.),0.5+0.5*cos(local_pos.z*400.+TIME*2.5));
-col = mix(vec3(0.),col,step(0.5,dot(NORMAL,VIEW)));
+//col = mix(col,vec3(1.),0.5+0.5*cos(local_pos.z*400.+TIME*2.5));
+col = mix(vec3(0.),col,step(0.6,dot(NORMAL,VIEW)));
 
 ALBEDO= col;
 }
