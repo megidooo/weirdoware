@@ -1,24 +1,69 @@
 [gd_scene format=3 uid="uid://2mfpfer1m77x"]
 
-[ext_resource type="Script" uid="uid://cab88xoabvw11" path="res://structure/Interface/timer_ui.gd" id="1_kvrq0"]
+[ext_resource type="Script" uid="uid://cab88xoabvw11" path="res://structure/Interface/ui.gd" id="1_kvrq0"]
+[ext_resource type="Texture2D" uid="uid://c0ba704fxb57e" path="res://structure/Interface/heart.png" id="2_mn3gm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvrq0"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ov16u"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_mn3gm"]
+font_size = 100
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+
 [node name="InterfaceJeu" type="CanvasLayer" unique_id=719434764]
 script = ExtResource("1_kvrq0")
+coeur_texture = ExtResource("2_mn3gm")
 
 [node name="Barre" type="ProgressBar" parent="." unique_id=521103012]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -27.0
+offset_top = -24.0
+offset_bottom = 0.090026855
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_kvrq0")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ov16u")
 show_percentage = false
+
+[node name="Stats" type="Control" parent="." unique_id=396225323]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Score" type="Label" parent="Stats" unique_id=561645047]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -243.0
+offset_right = -151.0
+offset_bottom = -106.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "1"
+label_settings = SubResource("LabelSettings_mn3gm")
+
+[node name="Coeurs" type="HBoxContainer" parent="Stats" unique_id=878506476]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -247.0
+offset_right = 154.0
+offset_bottom = -121.0
+grow_vertical = 0
+mouse_filter = 2

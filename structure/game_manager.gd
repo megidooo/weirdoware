@@ -12,6 +12,8 @@ var vitesse := Globales.Vitesse.NORMALE
 func _ready():
 	add_child(interface_jeu)
 	interface_jeu.arreter()
+	interface_jeu.maj_vies(vies)
+	interface_jeu.maj_score(score)
 	##Cherche les jeux dans le dossier minijeux et les met dans une liste
 	for dir in DirAccess.get_directories_at("res://minijeux"):
 		if dir.begins_with("_"): continue
@@ -27,17 +29,21 @@ func lancer() -> void:
 		if victoire:
 			score += 1
 			
+			interface_jeu.maj_score(score)
 			##Le speedup
 			if score % nombre_avant_speedup == 0: 
 				vitesse =min(Globales.Vitesse.size()-1,(vitesse+1)) as Globales.Vitesse
 				print("vitesse ",Globales.Vitesse.keys()[vitesse])
 		else:
 			vies -= 1
+			interface_jeu.maj_vies(vies)
+			
 		print("score = ",str(score)," vies = ",str(vies));
 		get_tree().change_scene_to_packed(hub)
 	game_over()       
 
 func lancer_un_jeu(scene: PackedScene) -> bool:
+	interface_jeu.montrer_stats(false);
 	var g: MiniJeu = scene.instantiate()
 	g.vitesse = vitesse
 	get_tree().current_scene.queue_free()
@@ -52,6 +58,8 @@ func lancer_un_jeu(scene: PackedScene) -> bool:
 	var victoire: bool = await g.fin
 	timer.timeout.disconnect(g.temps_ecoule)
 	interface_jeu.arreter()
+	interface_jeu.montrer_stats(true);
+
 	return victoire
 	
 func game_over() -> void:
