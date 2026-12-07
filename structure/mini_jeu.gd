@@ -1,25 +1,31 @@
 class_name MiniJeu extends Node
 
 signal fin(victoire: bool)
+signal chrono_demande
 
-@export var texte_debut := "Fais un truc !"        # Le texte qui s'affiche au début du mini-jeu
 @export var durees := [10.,5.,3] #Durees pour les trois vitesses   
+var chrono_lance := false
 
-@export var vitesse := Globales.Vitesse.NORMALE  #vitesse du timer
-var _done := false
+@export var difficulte := Globales.Difficulte.NORMALE  
 var _resolu := false
-
-func commencer() -> void: pass            # fonction à override 
+var _se_ferme := false
 func temps_ecoule() -> void: pass    
 
 #fonctions à appeler pour finir le jeu
-func victoire() -> void: _terminer(true)
-func defaite() -> void: _terminer(false)
+func victoire() -> void: terminer(Globales.Resultat.VICTOIRE)
+func defaite() -> void: terminer(Globales.Resultat.DEFAITE)
 
-func _terminer(vic: bool) -> void:
-	if _done: return
-	_done = true
-	fin.emit(vic)
+
+func demarrer_chrono() -> void:
+	if _resolu:
+		return
+	chrono_lance = true
+	chrono_demande.emit()
+
+func terminer(resultat: Globales.Resultat) -> void:
+	if _se_ferme: return
+	_se_ferme = true
+	fin.emit(resultat)
 
 func resoudre() -> bool:
 	if _resolu:
@@ -27,13 +33,9 @@ func resoudre() -> bool:
 	_resolu = true
 	return true
 	
-##si le jeu est lancé seul 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_READY and get_tree().current_scene == self:
-		_lancer_seul.call_deferred()
-
-func _lancer_seul() -> void:
-	fin.connect(func(v: bool): print("fin : ", "victoire" if v else "défaite"))
-	commencer()
-	await get_tree().create_timer(durees[vitesse]).timeout
-	temps_ecoule()
+	if what != NOTIFICATION_READY: 
+		return
+	if get_tree().current_scene == self:     # standalone 
+		fin.connect(func(r: Globales.Resultat): print("fin : ", Globales.Resultat.find_key(r)))
+		GameManager.brancher_chrono(self)    

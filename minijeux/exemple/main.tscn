@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ceievsqe0xmeq"]
+
+[ext_resource type="Script" uid="uid://srge3l1bsp5k" path="res://minijeux/exemple/exemple.gd" id="1_2bra3"]
+[ext_resource type="Texture2D" uid="uid://d0eupvj6jtcut" path="res://minijeux/exemple/Capture d'écran 2023-03-13 095755.png" id="2_bmvma"]
+
+[node name="Main" type="Node2D" unique_id=1500633468]
+script = ExtResource("1_2bra3")
+difficulte = 1
+
+[node name="Button" type="Button" parent="." unique_id=1490434417]
+offset_left = 384.0
+offset_top = 123.0
+offset_right = 578.0
+offset_bottom = 326.0
+scale = Vector2(1.8719856, 1.8719856)
+text = "CLICK MOI"
+icon = ExtResource("2_bmvma")
+
+[node name="Message" type="ColorRect" parent="." unique_id=1469465373]
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 23.0
+offset_bottom = 23.0
+scale = Vector2(30.121656, 17.738443)
+color = Color(0, 0, 0, 1)
+
+[node name="Texte" type="Label" parent="Message" unique_id=860449286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.784649
+offset_top = -10.190798
+offset_right = 341.21536
+offset_bottom = 38.809204
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.13661975, 0.35678858)
+text = "Ne l'écoute pas, 
+c'est un menteur pathologique"
+horizontal_alignment = 1
+vertical_alignment = 1
