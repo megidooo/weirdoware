@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://duv547fddes4f"]
+
+[ext_resource type="Script" uid="uid://koxivpxt3vbt" path="res://minijeux/ruee/ruee.gd" id="1_vdb14"]
+[ext_resource type="Script" uid="uid://lwuwrtsm8tsl" path="res://minijeux/ruee/spawner.gd" id="2_1t78a"]
+[ext_resource type="Texture2D" uid="uid://dtx6vu78aqt6y" path="res://minijeux/ruee/rue.png" id="2_rjj3g"]
+[ext_resource type="Script" uid="uid://bpcdq0ip5cwkq" path="res://minijeux/ruee/clavier_manager.gd" id="2_vdb14"]
+[ext_resource type="PackedScene" uid="uid://cpilmuiashefr" path="res://minijeux/ruee/touche.tscn" id="4_rjj3g"]
+
+[node name="Main" type="Node2D" unique_id=1500633468]
+script = ExtResource("1_vdb14")
+
+[node name="Message" type="ColorRect" parent="." unique_id=1469465373]
+visible = false
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 23.0
+offset_bottom = 23.0
+scale = Vector2(30.121656, 17.738443)
+color = Color(0, 0, 0, 1)
+
+[node name="Texte" type="Label" parent="Message" unique_id=860449286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.784649
+offset_top = -10.190798
+offset_right = 341.21536
+offset_bottom = 38.809204
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.13661975, 0.35678858)
+text = "Stop them !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rue" type="Sprite2D" parent="." unique_id=1164777535]
+position = Vector2(573.1111, 324.25)
+scale = Vector2(0.6171296, 0.6171296)
+texture = ExtResource("2_rjj3g")
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1432300736]
+position = Vector2(-19, 423)
+script = ExtResource("2_1t78a")
+offset_y = 50.0
+
+[node name="Clavier Manager" type="Node2D" parent="." unique_id=983871375]
+position = Vector2(60, 263)
+script = ExtResource("2_vdb14")
+key_size = 80.0
+
+[node name="Key_1" parent="Clavier Manager" unique_id=1776219323 instance=ExtResource("4_rjj3g")]
+physical_code = 49
+key_size = 80.0
+
+[node name="Key_2" parent="Clavier Manager" unique_id=1275192072 instance=ExtResource("4_rjj3g")]
+position = Vector2(80, 0)
+physical_code = 50
+key_size = 80.0
+
+[node name="Key_3" parent="Clavier Manager" unique_id=1702808181 instance=ExtResource("4_rjj3g")]
+position = Vector2(160, 0)
+physical_code = 51
+key_size = 80.0
+
+[node name="Key_4" parent="Clavier Manager" unique_id=808897221 instance=ExtResource("4_rjj3g")]
+position = Vector2(240, 0)
+physical_code = 52
+key_size = 80.0
+
+[node name="Key_5" parent="Clavier Manager" unique_id=336233288 instance=ExtResource("4_rjj3g")]
+position = Vector2(320, 0)
+physical_code = 53
+key_size = 80.0
+
+[node name="Key_6" parent="Clavier Manager" unique_id=436471534 instance=ExtResource("4_rjj3g")]
+position = Vector2(400, 0)
+physical_code = 54
+key_size = 80.0
+
+[node name="Key_7" parent="Clavier Manager" unique_id=870588267 instance=ExtResource("4_rjj3g")]
+position = Vector2(480, 0)
+physical_code = 55
+key_size = 80.0
+
+[node name="Key_8" parent="Clavier Manager" unique_id=1841813758 instance=ExtResource("4_rjj3g")]
+position = Vector2(560, 0)
+physical_code = 56
+key_size = 80.0
+
+[node name="Key_9" parent="Clavier Manager" unique_id=1111706525 instance=ExtResource("4_rjj3g")]
+position = Vector2(640, 0)
+physical_code = 57
+key_size = 80.0
+
+[node name="Key_0" parent="Clavier Manager" unique_id=398947564 instance=ExtResource("4_rjj3g")]
+position = Vector2(720, 0)
+physical_code = 48
+key_size = 80.0
+
+[node name="Key_Q" parent="Clavier Manager" unique_id=1777584901 instance=ExtResource("4_rjj3g")]
+position = Vector2(40, 80)
+physical_code = 81
+key_size = 80.0
+
+[node name="Key_W" parent="Clavier Manager" unique_id=2063373817 instance=ExtResource("4_rjj3g")]
+position = Vector2(120, 80)
+physical_code = 87
+key_size = 80.0
+
+[node name="Key_E" parent="Clavier Manager" unique_id=899466764 instance=ExtResource("4_rjj3g")]
+position = Vector2(200, 80)
+physical_code = 69
+key_size = 80.0
+
+[node name="Key_R" parent="Clavier Manager" unique_id=794884398 instance=ExtResource("4_rjj3g")]
+position = Vector2(280, 80)
+physical_code = 82
+key_size = 80.0
+
+[node name="Key_T" parent="Clavier Manager" unique_id=679153365 instance=ExtResource("4_rjj3g")]
+position = Vector2(360, 80)
+physical_code = 84
+key_size = 80.0
+
+[node name="Key_Y" parent="Clavier Manager" unique_id=769458212 instance=ExtResource("4_rjj3g")]
+position = Vector2(440, 80)
+physical_code = 89
+key_size = 80.0
+
+[node name="Key_U" parent="Clavier Manager" unique_id=1740686198 instance=ExtResource("4_rjj3g")]
+position = Vector2(520, 80)
+physical_code = 85
+key_size = 80.0
+
+[node name="Key_I" parent="Clavier Manager" unique_id=223952960 instance=ExtResource("4_rjj3g")]
+position = Vector2(600, 80)
+physical_code = 73
+key_size = 80.0
+
+[node name="Key_O" parent="Clavier Manager" unique_id=537611447 instance=ExtResource("4_rjj3g")]
+position = Vector2(680, 80)
+physical_code = 79
+key_size = 80.0
+
+[node name="Key_P" parent="Clavier Manager" unique_id=1752294310 instance=ExtResource("4_rjj3g")]
+position = Vector2(760, 80)
+physical_code = 80
+key_size = 80.0
+
+[node name="Key_A" parent="Clavier Manager" unique_id=1473532940 instance=ExtResource("4_rjj3g")]
+position = Vector2(60, 160)
+key_size = 80.0
+
+[node name="Key_S" parent="Clavier Manager" unique_id=1535810286 instance=ExtResource("4_rjj3g")]
+position = Vector2(140, 160)
+physical_code = 83
+key_size = 80.0
+
+[node name="Key_D" parent="Clavier Manager" unique_id=384463633 instance=ExtResource("4_rjj3g")]
+position = Vector2(220, 160)
+physical_code = 68
+key_size = 80.0
+
+[node name="Key_F" parent="Clavier Manager" unique_id=945151532 instance=ExtResource("4_rjj3g")]
+position = Vector2(300, 160)
+physical_code = 70
+key_size = 80.0
+
+[node name="Key_G" parent="Clavier Manager" unique_id=1859355700 instance=ExtResource("4_rjj3g")]
+position = Vector2(380, 160)
+physical_code = 71
+key_size = 80.0
+
+[node name="Key_H" parent="Clavier Manager" unique_id=1962796022 instance=ExtResource("4_rjj3g")]
+position = Vector2(460, 160)
+physical_code = 72
+key_size = 80.0
+
+[node name="Key_J" parent="Clavier Manager" unique_id=2021484210 instance=ExtResource("4_rjj3g")]
+position = Vector2(540, 160)
+physical_code = 74
+key_size = 80.0
+
+[node name="Key_K" parent="Clavier Manager" unique_id=80016226 instance=ExtResource("4_rjj3g")]
+position = Vector2(620, 160)
+physical_code = 75
+key_size = 80.0
+
+[node name="Key_L" parent="Clavier Manager" unique_id=1775703981 instance=ExtResource("4_rjj3g")]
+position = Vector2(700, 160)
+physical_code = 76
+key_size = 80.0
+
+[node name="Key_Z" parent="Clavier Manager" unique_id=1161516576 instance=ExtResource("4_rjj3g")]
+position = Vector2(100, 240)
+physical_code = 90
+key_size = 80.0
+
+[node name="Key_X" parent="Clavier Manager" unique_id=1493011704 instance=ExtResource("4_rjj3g")]
+position = Vector2(180, 240)
+physical_code = 88
+key_size = 80.0
+
+[node name="Key_C" parent="Clavier Manager" unique_id=609048055 instance=ExtResource("4_rjj3g")]
+position = Vector2(260, 240)
+physical_code = 67
+key_size = 80.0
+
+[node name="Key_V" parent="Clavier Manager" unique_id=1452361558 instance=ExtResource("4_rjj3g")]
+position = Vector2(340, 240)
+physical_code = 86
+key_size = 80.0
+
+[node name="Key_B" parent="Clavier Manager" unique_id=1519154890 instance=ExtResource("4_rjj3g")]
+position = Vector2(420, 240)
+physical_code = 66
+key_size = 80.0
+
+[node name="Key_N" parent="Clavier Manager" unique_id=1267992533 instance=ExtResource("4_rjj3g")]
+position = Vector2(500, 240)
+physical_code = 78
+key_size = 80.0
+
+[node name="Key_M" parent="Clavier Manager" unique_id=456449598 instance=ExtResource("4_rjj3g")]
+position = Vector2(580, 240)
+physical_code = 77
+key_size = 80.0

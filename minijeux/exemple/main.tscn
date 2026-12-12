@@ -5,7 +5,6 @@
 
 [node name="Main" type="Node2D" unique_id=1500633468]
 script = ExtResource("1_2bra3")
-difficulte = 1
 
 [node name="Button" type="Button" parent="." unique_id=1490434417]
 offset_left = 384.0
