@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpilmuiashefr"]
+
+[ext_resource type="Script" uid="uid://bgp2k2qwknkyl" path="res://minijeux/ruee/touche.gd" id="1_6ytd2"]
+[ext_resource type="FontFile" uid="uid://b2elknpee6ktn" path="res://minijeux/ruee/Velvelyne-Regular.otf" id="2_qpafi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpafi"]
+size = Vector2(64, 64)
+
+[node name="Touche" type="StaticBody2D" unique_id=1776219323]
+collision_layer = 2
+script = ExtResource("1_6ytd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=71759863]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_qpafi")
+disabled = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=869646935]
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="Label" type="Label" parent="." unique_id=1418118613]
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qpafi")
+theme_override_font_sizes/font_size = 25
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
