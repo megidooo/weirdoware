@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bn865gh1yjwjq"]
+
+[ext_resource type="Script" uid="uid://c10p3nyteuii1" path="res://minijeux/question/question.gd" id="1_tnr03"]
+[ext_resource type="Shader" uid="uid://do6afhbxigrgx" path="res://minijeux/question/tunnelsombre.gdshader" id="2_tnr03"]
+[ext_resource type="FontFile" uid="uid://ho33gmr4uo6c" path="res://minijeux/question/fonts/MaziusDisplay-Extraitalic.otf" id="3_3ly32"]
+[ext_resource type="Texture2D" uid="uid://7qw25iqtkkq" path="res://minijeux/question/main/idle.png" id="4_3qs48"]
+[ext_resource type="Texture2D" uid="uid://dp4sj5qs6w76d" path="res://minijeux/question/main/writing1.png" id="5_me62c"]
+[ext_resource type="Texture2D" uid="uid://d0pg22xhptyy7" path="res://minijeux/question/main/writing2.png" id="6_vfe44"]
+[ext_resource type="Script" uid="uid://dwk1252g8nq3p" path="res://minijeux/question/mouse.gd" id="7_me62c"]
+[ext_resource type="Script" uid="uid://dj43wucetwley" path="res://minijeux/question/canvas.gd" id="8_vfe44"]
+[ext_resource type="Script" uid="uid://o8sgah2uyhxw" path="res://minijeux/question/interestingness.gd" id="9_1ux0e"]
+[ext_resource type="FontFile" uid="uid://dph0qtmsxkusy" path="res://minijeux/question/fonts/MaziusDisplay-Regular.otf" id="10_bq751"]
+[ext_resource type="AudioStream" uid="uid://bc35r0v3a54n2" path="res://minijeux/question/musique/Weirdoware_LaQuestion_01.mp3" id="11_ajvat"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhs7c"]
+shader = ExtResource("2_tnr03")
+shader_parameter/time_scale = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ux0e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_me62c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vfe44")
+}],
+"loop": true,
+"name": &"ecrit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3qs48")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bq751"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ajvat"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Main" type="Node2D" unique_id=1500633468 node_paths=PackedStringArray("canvas", "hand", "gauge", "question")]
+script = ExtResource("1_tnr03")
+questions = Array[String](["How to end suffering ?"])
+canvas = NodePath("Canvas")
+hand = NodePath("Main")
+gauge = NodePath("Interestingness")
+question = NodePath("CanvasLayer/Question")
+win_pixel_amount = 60000.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=543170705]
+material = SubResource("ShaderMaterial_jhs7c")
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Canvas" type="Sprite2D" parent="." unique_id=1542898817 node_paths=PackedStringArray("main")]
+script = ExtResource("8_vfe44")
+main = NodePath("../Main")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1773153278]
+
+[node name="Question" type="Label" parent="CanvasLayer" unique_id=1245257485]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("3_3ly32")
+theme_override_font_sizes/font_size = 100
+text = "What is a human What is a human"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="Main" type="AnimatedSprite2D" parent="." unique_id=1527244831]
+position = Vector2(625, 446)
+sprite_frames = SubResource("SpriteFrames_1ux0e")
+animation = &"idle"
+centered = false
+offset = Vector2(-120.165, -269.693)
+script = ExtResource("7_me62c")
+
+[node name="Interestingness" type="ProgressBar" parent="." unique_id=1006290311 node_paths=PackedStringArray("main")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 78.0
+offset_top = 69.0
+offset_right = 1078.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bq751")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ajvat")
+show_percentage = false
+script = ExtResource("9_1ux0e")
+main = NodePath("..")
+
+[node name="Label" type="Label" parent="Interestingness" unique_id=1711041421]
+layout_mode = 0
+offset_left = 341.0
+offset_right = 667.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("10_bq751")
+theme_override_font_sizes/font_size = 50
+text = "Interestingness"
+
+[node name="Control" type="Control" parent="." unique_id=899328239]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 419.0
+offset_top = 69.0
+offset_right = 459.0
+offset_bottom = 109.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1154891686]
+stream = ExtResource("11_ajvat")
+autoplay = true
+
+[connection signal="drawn_count_update" from="Canvas" to="." method="_on_canvas_drawn_count_update"]
+[connection signal="drawn_count_update" from="Canvas" to="Interestingness" method="_on_canvas_drawn_count_update"]
