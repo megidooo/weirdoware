@@ -12,7 +12,7 @@
 script = ExtResource("1_wtnqu")
 zoin = NodePath("Node2D")
 durees = [15.0, 15.0, 15]
-vitesse = 1
+vitesse = 2
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1832673062]
 texture_repeat = 2

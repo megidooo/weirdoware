@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://wueoopnqda34"]
+
+[ext_resource type="Texture2D" uid="uid://vw58ktry8kd5" path="res://Pou/PouWithLegs.png" id="1_d2ie1"]
+[ext_resource type="Texture2D" uid="uid://m0be7qmsi78t" path="res://Pou/bulle de texte.png" id="2_5ovxq"]
+[ext_resource type="Script" uid="uid://dmufsxbjw5he2" path="res://Pou/Cloths.gd" id="3_7ox8f"]
+[ext_resource type="Resource" uid="uid://buoete1vasn0t" path="res://Pou/Talon.tres" id="4_2h2kj"]
+
+[node name="MainPou" type="Node3D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(185.00002, 301)
+scale = Vector2(0.6985294, 0.6875)
+texture = ExtResource("1_d2ie1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(211.87366, -274.9091)
+scale = Vector2(0.29151133, 0.25000003)
+texture = ExtResource("2_5ovxq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Sprite2D/Sprite2D2"]
+offset_left = -181.70273
+offset_top = -127.99991
+offset_right = 279.92056
+offset_bottom = 145.45462
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 66
+text = "Aide moi a me préparer !!"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(571, 193)
+script = ExtResource("3_7ox8f")
+item = ExtResource("4_2h2kj")
+
+[node name="SpriteCloth" type="Sprite2D" parent="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]

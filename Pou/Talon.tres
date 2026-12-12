@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="cloths" load_steps=0 format=3 uid="uid://buoete1vasn0t"]
+
+[ext_resource type="Script" uid="uid://dn83m21pweere" path="res://Pou/Cloths_item.gd" id="1_0y7vb"]
+[ext_resource type="Texture2D" uid="uid://c2akd2sdt5f88" path="res://Pou/talon.webp" id="2_t8i7f"]
+
+[resource]
+script = ExtResource("1_0y7vb")
+nom = "Talon"
+slot = "pied"
+sprite = ExtResource("2_t8i7f")
+metadata/_custom_type_script = "uid://dn83m21pweere"
