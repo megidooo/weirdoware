@@ -1,5 +1,7 @@
 class_name Globales
 
-enum Vitesse {NORMALE,RAPIDE,EXTREME}
+enum Difficulte {NORMALE,MOYENNE,EXTREME}
 
 const Vies_Max :=3
+
+enum Resultat {VICTOIRE, DEFAITE, RIEN}

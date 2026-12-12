@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0eupvj6jtcut"
-path="res://.godot/imported/Capture d'écran 2023-03-13 095755.png-b0aeeb9ee1e296da30cd6a397f512335.ctex"
+uid="uid://ciq3treufnykh"
+path="res://.godot/imported/image.png-398baded5d288b459bc5f7de7ef8ff04.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://minijeux/goty/Capture d'écran 2023-03-13 095755.png"
-dest_files=["res://.godot/imported/Capture d'écran 2023-03-13 095755.png-b0aeeb9ee1e296da30cd6a397f512335.ctex"]
+source_file="res://minijeux/boyaux/image.png"
+dest_files=["res://.godot/imported/image.png-398baded5d288b459bc5f7de7ef8ff04.ctex"]
 
 [params]
 

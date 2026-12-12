@@ -17,12 +17,10 @@ var balles: Array[RigidBody2D]= []
 var balle_mat:= PhysicsMaterial.new()
 
 
-
-
 func _ready() -> void:
 	#on ajuste le nombre de balles et leur vitesse à la difficulté
-	nombre = nombre_balles[mini_jeu.vitesse]
-	vitesse = vitesse_balles[mini_jeu.vitesse]
+	nombre = nombre_balles[mini_jeu.difficulte]
+	vitesse = vitesse_balles[mini_jeu.difficulte]
 
 	randomize()
 	balle_mat.bounce = 1.0
