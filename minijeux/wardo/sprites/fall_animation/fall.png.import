@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3mxnyj3o6w38"
-path="res://.godot/imported/fall.png-c11128141e85614b7ea8874dc5e423ac.ctex"
+path="res://.godot/imported/fall.png-e35733405bc447ba6282ef3ed28f4414.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://minijeux/wardo/sprites/fall.png"
-dest_files=["res://.godot/imported/fall.png-c11128141e85614b7ea8874dc5e423ac.ctex"]
+source_file="res://minijeux/wardo/sprites/fall_animation/fall.png"
+dest_files=["res://.godot/imported/fall.png-e35733405bc447ba6282ef3ed28f4414.ctex"]
 
 [params]
 

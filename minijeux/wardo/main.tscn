@@ -4,16 +4,21 @@
 [ext_resource type="Script" uid="uid://dfegxr2hpro5k" path="res://minijeux/wardo/player.gd" id="2_uwonj"]
 [ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="3_ssr04"]
 [ext_resource type="Texture2D" uid="uid://cn6h2mlmdiydl" path="res://minijeux/wardo/sprites/wardo.png" id="3_uwonj"]
-[ext_resource type="Texture2D" uid="uid://c3mxnyj3o6w38" path="res://minijeux/wardo/sprites/fall.png" id="4_6f2vu"]
+[ext_resource type="Texture2D" path="res://minijeux/wardo/sprites/fall.png" id="4_6f2vu"]
 [ext_resource type="Texture2D" uid="uid://vr65iepndyov" path="res://minijeux/wardo/sprites/block.png" id="4_wffc1"]
-[ext_resource type="Texture2D" uid="uid://b54y17venkuuf" path="res://minijeux/wardo/sprites/down.png" id="5_afkjo"]
+[ext_resource type="Texture2D" path="res://minijeux/wardo/sprites/down.png" id="5_afkjo"]
+[ext_resource type="Texture2D" uid="uid://c3mxnyj3o6w38" path="res://minijeux/wardo/sprites/fall_animation/fall.png" id="5_uxb7n"]
+[ext_resource type="Texture2D" uid="uid://b54y17venkuuf" path="res://minijeux/wardo/sprites/fall_animation/down.png" id="6_afkjo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssr04"]
 size = Vector2(15, 28.44)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uxb7n"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uwonj")
+}],
 "loop": true,
 "name": &"default",
 "speed": 5.0
@@ -23,15 +28,30 @@ animations = [{
 "texture": ExtResource("4_6f2vu")
 }, {
 "duration": 1.0,
+"texture": ExtResource("5_uxb7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_afkjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_afkjo")
+}, {
+"duration": 1.0,
 "texture": ExtResource("5_afkjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_afkjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_afkjo")
 }],
-"loop": true,
+"loop": false,
 "name": &"finish",
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ssr04"]
-radius = 73.061615
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwonj"]
+size = Vector2(1144, 130)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wffc1"]
 texture = ExtResource("4_wffc1")
@@ -1642,17 +1662,22 @@ tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wffc1")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwonj"]
-size = Vector2(1144, 130)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssr04"]
+radius = 73.061615
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6f2vu"]
+radius = 109.83624
 
 [node name="Node2D" type="Node2D" unique_id=850562811]
 script = ExtResource("1_rw6ef")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=123138752]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=123138752 node_paths=PackedStringArray("animations")]
 position = Vector2(400, 378.935)
 script = ExtResource("2_uwonj")
+animations = NodePath("AnimatedSprite2D")
 
 [node name="SnesSuperMarioWorldPlayableCharactersMario" type="Sprite2D" parent="Player" unique_id=169202304]
+visible = false
 scale = Vector2(8.7, 8.7)
 texture = ExtResource("3_uwonj")
 flip_h = true
@@ -1662,24 +1687,10 @@ scale = Vector2(8.7, 8.7)
 shape = SubResource("RectangleShape2D_ssr04")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=202062311]
-position = Vector2(0.7500105, -0.4506073)
+position = Vector2(2.75, -0.45062256)
 scale = Vector2(8.531251, 8.531251)
 sprite_frames = SubResource("SpriteFrames_uxb7n")
-animation = &"finish"
 flip_h = true
-
-[node name="Area2D2" type="StaticBody2D" parent="." unique_id=276029184]
-position = Vector2(600, 115)
-
-[node name="Icon" type="Sprite2D" parent="Area2D2" unique_id=1028550517]
-texture = ExtResource("3_ssr04")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=335074682]
-shape = SubResource("CircleShape2D_ssr04")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=57352276]
-tile_map_data = PackedByteArray("AAAEACQAAAAAAAEAAAAMACQAAAABAAEAAAAUACQAAAACAAEAAAAcACQAAAADAAEAAAAkACQAAAAEAAEAAAAsACQAAAAAAAIAAAA0ACQAAAABAAIAAAA8ACQAAAACAAIAAABDACQAAAADAAIAAAAAAAQAAAAAAAEAAAABAAQAAAABAAEAAAACAAQAAAACAAEAAAADAAQAAAADAAEAAAAEAAQAAAAEAAEAAAAFAAQAAAAAAAMAAAAGAAQAAAABAAMAAAAHAAQAAAACAAMAAAAIAAQAAAADAAMAAAA=")
-tile_set = SubResource("TileSet_uwonj")
 
 [node name="statocbody2d" type="StaticBody2D" parent="." unique_id=1402676508]
 position = Vector2(1, 0)
@@ -1687,3 +1698,24 @@ position = Vector2(1, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="statocbody2d" unique_id=1165292947]
 position = Vector2(575, 578)
 shape = SubResource("RectangleShape2D_uwonj")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=57352276]
+tile_map_data = PackedByteArray("AAAEACQAAAAAAAEAAAAMACQAAAABAAEAAAAUACQAAAACAAEAAAAcACQAAAADAAEAAAAkACQAAAAEAAEAAAAsACQAAAAAAAIAAAA0ACQAAAABAAIAAAA8ACQAAAACAAIAAABDACQAAAADAAIAAAAAAAQAAAAAAAEAAAABAAQAAAABAAEAAAACAAQAAAACAAEAAAADAAQAAAADAAEAAAAEAAQAAAAEAAEAAAAFAAQAAAAAAAMAAAAGAAQAAAABAAMAAAAHAAQAAAACAAMAAAAIAAQAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_uwonj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1163572887]
+position = Vector2(600, 115)
+
+[node name="Area2D2" type="StaticBody2D" parent="Area2D" unique_id=276029184]
+
+[node name="Icon" type="Sprite2D" parent="Area2D/Area2D2" unique_id=1028550517]
+texture = ExtResource("3_ssr04")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Area2D2" unique_id=335074682]
+shape = SubResource("CircleShape2D_ssr04")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=176079922]
+shape = SubResource("CircleShape2D_6f2vu")
+
+[connection signal="area_entered" from="Area2D" to="Player" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]
