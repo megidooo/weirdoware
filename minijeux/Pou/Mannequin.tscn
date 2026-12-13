@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bnl0tvw0wehkg"]
+
+[ext_resource type="Script" uid="uid://cwq3e3t6to2w4" path="res://minijeux/Pou/Scripts/Mannequin.gd" id="1_4nkyf"]
+[ext_resource type="Texture2D" uid="uid://vw58ktry8kd5" path="res://minijeux/Pou/Main/PouWithLegs.png" id="2_p3q5t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sht2d"]
+size = Vector2(112, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgxfi"]
+size = Vector2(303, 96.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40483"]
+size = Vector2(181, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_botv3"]
+size = Vector2(193, 104.5)
+
+[node name="Mannequin" type="Node2D" unique_id=1637013792]
+script = ExtResource("1_4nkyf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1245925828]
+position = Vector2(228, 325)
+scale = Vector2(1, 0.9847561)
+texture = ExtResource("2_p3q5t")
+
+[node name="Chapeau" type="Area2D" parent="." unique_id=326406611]
+position = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapeau" unique_id=414946184]
+position = Vector2(230, 46.5)
+shape = SubResource("RectangleShape2D_sht2d")
+
+[node name="Haut" type="Area2D" parent="." unique_id=695223305]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Haut" unique_id=691245205]
+position = Vector2(229, 246.875)
+shape = SubResource("RectangleShape2D_cgxfi")
+
+[node name="Bas" type="Area2D" parent="." unique_id=899025662]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bas" unique_id=733215384]
+position = Vector2(225, 337)
+shape = SubResource("RectangleShape2D_40483")
+
+[node name="Pied" type="Area2D" parent="." unique_id=143767143]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pied" unique_id=682243614]
+position = Vector2(230, 569)
+shape = SubResource("RectangleShape2D_botv3")
+
+[node name="SpriteChapeau" type="Sprite2D" parent="." unique_id=1356937731]
+position = Vector2(227, 50.000004)
+scale = Vector2(0.39117646, 0.4271523)
+
+[node name="SpriteHaut" type="Sprite2D" parent="." unique_id=2099547507]
+position = Vector2(225.00002, 246)
+scale = Vector2(0.423, 0.348)
+
+[node name="SpriteBas" type="Sprite2D" parent="." unique_id=1870992889]
+position = Vector2(225, 333.00003)
+scale = Vector2(0.4519368, 0.38558114)
+
+[node name="SpritePied" type="Sprite2D" parent="." unique_id=1080886879]
+position = Vector2(229.00002, 540)
+scale = Vector2(0.53508973, 0.40213802)

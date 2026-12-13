@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d26oqig5x82ax"]
+
+[ext_resource type="Script" uid="uid://dmufsxbjw5he2" path="res://minijeux/Pou/Scripts/Cloths.gd" id="1_lhm0b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5cw3"]
+
+[node name="Clothes" type="Area2D" unique_id=423622907]
+script = ExtResource("1_lhm0b")
+
+[node name="SpriteCloth" type="Sprite2D" parent="." unique_id=1916767835]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954755442]
+shape = SubResource("RectangleShape2D_a5cw3")

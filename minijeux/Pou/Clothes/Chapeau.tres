@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="clothsItem" format=3 uid="uid://ckt54urg74mkl"]
+
+[ext_resource type="Script" uid="uid://dn83m21pweere" path="res://minijeux/Pou/Scripts/Cloths_item.gd" id="1_qd88t"]
+[ext_resource type="Texture2D" uid="uid://dg0yicad2rrki" path="res://minijeux/Pou/Clothes/images/casquette.png" id="2_s7yvt"]
+
+[resource]
+script = ExtResource("1_qd88t")
+nom = "Chapeau"
+slot = "chapeau"
+sprite = ExtResource("2_s7yvt")
+metadata/_custom_type_script = "uid://dn83m21pweere"

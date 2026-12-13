@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://wueoopnqda34"]
+
+[ext_resource type="Script" uid="uid://57gmffr74nfs" path="res://minijeux/Pou/Pou_System.gd" id="1_hrkfw"]
+[ext_resource type="Texture2D" uid="uid://m0be7qmsi78t" path="res://minijeux/Pou/Main/bulle de texte.png" id="2_5ovxq"]
+[ext_resource type="PackedScene" uid="uid://d26oqig5x82ax" path="res://minijeux/Pou/Clothes.tscn" id="2_hrkfw"]
+[ext_resource type="Texture2D" uid="uid://c54l7u1r80ajx" path="res://minijeux/Pou/Background/dressing-luxe-sur-mesure_.jpg" id="3_cgxfi"]
+[ext_resource type="Texture2D" uid="uid://b58gccig3kidx" path="res://minijeux/Pou/Background/Foule.png" id="4_sht2d"]
+[ext_resource type="PackedScene" uid="uid://bnl0tvw0wehkg" path="res://minijeux/Pou/Mannequin.tscn" id="4_xakn8"]
+[ext_resource type="Shader" uid="uid://b1qrp3k4r6rph" path="res://minijeux/Pou/Background/Flash.gdshader" id="5_5qrub"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_40483"]
+shader = ExtResource("5_5qrub")
+shader_parameter/rect_size = Vector2(1152, 648)
+shader_parameter/interval = 0.2
+shader_parameter/lifetime = 0.25
+shader_parameter/s_min = 0.8
+shader_parameter/s_max = 2.0
+shader_parameter/yellow = Color(1, 0.984, 0.5, 1)
+
+[node name="Main" type="Node2D" unique_id=781807995 node_paths=PackedStringArray("zone_spawn", "win_bg", "flash")]
+script = ExtResource("1_hrkfw")
+cloth_prefab = ExtResource("2_hrkfw")
+dossier_items = "res://minijeux/Pou/Clothes"
+zone_spawn = NodePath("SpawnZone")
+item_size = Vector2(200, 200)
+win_bg = NodePath("Background/Background_Win")
+pos_end = Vector2(586.5, 341)
+trans_time = 0.2
+flash = NodePath("Background/Flash")
+offset_time_end = 1.5
+
+[node name="Closet" type="Sprite2D" parent="." unique_id=805822243]
+position = Vector2(576, 319.99997)
+scale = Vector2(0.98166674, 0.8424999)
+texture = ExtResource("3_cgxfi")
+
+[node name="Background" type="Node2D" parent="." unique_id=662118336]
+
+[node name="Background_Win" type="Node2D" parent="Background" unique_id=2134289183]
+position = Vector2(586.565, 1027.205)
+
+[node name="Black" type="ColorRect" parent="Background/Background_Win" unique_id=1722961439]
+offset_left = -598.0
+offset_top = -370.99997
+offset_right = 633.58057
+offset_bottom = 355.38992
+scale = Vector2(0.9629901, 0.9719298)
+color = Color(0, 0, 0, 1)
+
+[node name="Crowd" type="Sprite2D" parent="Background/Background_Win" unique_id=1197171463]
+position = Vector2(-3.4999847, 0)
+scale = Vector2(1.8515625, 1)
+texture = ExtResource("4_sht2d")
+
+[node name="RedCarpet" type="ColorRect" parent="Background/Background_Win" unique_id=615841022]
+offset_left = -598.0
+offset_top = 268.0
+offset_right = 590.0
+offset_bottom = 339.0
+color = Color(0.8666667, 0, 0.29803923, 1)
+
+[node name="Flash" type="ColorRect" parent="Background" unique_id=1347658709]
+visible = false
+material = SubResource("ShaderMaterial_40483")
+offset_left = -16.0
+offset_top = -26.0
+offset_right = 1169.0
+offset_bottom = 690.0
+mouse_filter = 2
+
+[node name="Mannequin" parent="." unique_id=1637013792 instance=ExtResource("4_xakn8")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Mannequin" unique_id=140969940]
+position = Vector2(437, 73.00001)
+scale = Vector2(0.20362924, 0.17187501)
+texture = ExtResource("2_5ovxq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Mannequin/Sprite2D2" unique_id=29665942]
+offset_left = -181.70273
+offset_top = -127.99991
+offset_right = 279.92056
+offset_bottom = 145.45462
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 66
+text = "Aide moi a me préparer !!"
+metadata/_edit_use_anchors_ = true
+
+[node name="SpawnZone" type="ColorRect" parent="." unique_id=1422374237]
+offset_left = 578.0
+offset_top = 37.0
+offset_right = 1083.0
+offset_bottom = 592.0
+mouse_filter = 2
+color = Color(1, 0.24705882, 0.5764706, 0.39215687)

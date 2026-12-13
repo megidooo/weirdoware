@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="clothsItem" format=3 uid="uid://c1b2nalapm0ow"]
+
+[ext_resource type="Script" uid="uid://dn83m21pweere" path="res://minijeux/Pou/Scripts/Cloths_item.gd" id="1_pjsrq"]
+[ext_resource type="Texture2D" uid="uid://dpq71uag7u4bl" path="res://minijeux/Pou/Clothes/images/jupe.png" id="2_k7hjh"]
+
+[resource]
+script = ExtResource("1_pjsrq")
+nom = "jupe"
+slot = "bas"
+sprite = ExtResource("2_k7hjh")
+metadata/_custom_type_script = "uid://dn83m21pweere"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="clothsItem" format=3 uid="uid://byu4qy6ik30c0"]
+
+[ext_resource type="Script" uid="uid://dn83m21pweere" path="res://minijeux/Pou/Scripts/Cloths_item.gd" id="1_n11n4"]
+[ext_resource type="Texture2D" uid="uid://ckbw6m1y4nyki" path="res://minijeux/Pou/Clothes/images/Botte.png" id="2_mwfg2"]
+
+[resource]
+script = ExtResource("1_n11n4")
+nom = "botte"
+slot = "pied"
+sprite = ExtResource("2_mwfg2")
+metadata/_custom_type_script = "uid://dn83m21pweere"

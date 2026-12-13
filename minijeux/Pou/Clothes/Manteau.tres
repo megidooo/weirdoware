@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="clothsItem" format=3 uid="uid://cno5hor032xdy"]
+
+[ext_resource type="Script" uid="uid://dn83m21pweere" path="res://minijeux/Pou/Scripts/Cloths_item.gd" id="1_50aaw"]
+[ext_resource type="Texture2D" uid="uid://13ukby2ud1fp" path="res://minijeux/Pou/Clothes/images/fourure.png" id="2_nbyxr"]
+
+[resource]
+script = ExtResource("1_50aaw")
+nom = "fourrure"
+slot = "haut"
+sprite = ExtResource("2_nbyxr")
+metadata/_custom_type_script = "uid://dn83m21pweere"
