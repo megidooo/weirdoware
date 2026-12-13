@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://c1cndlu4jtl5l"]
+
+[ext_resource type="Script" uid="uid://da6p4tjbfacls" path="res://minijeux/ruee/Mobs/giletjaune.gd" id="1_nbowk"]
+[ext_resource type="Texture2D" uid="uid://psd17fhpb57e" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0000.png" id="3_bxubq"]
+[ext_resource type="Texture2D" uid="uid://c0jpsu6kft6ko" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0001.png" id="4_pqkti"]
+[ext_resource type="Texture2D" uid="uid://ci6ght64xr5ib" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0002.png" id="5_23u4f"]
+[ext_resource type="Texture2D" uid="uid://3hpqd30fagmw" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0003.png" id="6_7fdfv"]
+[ext_resource type="Texture2D" uid="uid://wt23w03k6w32" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0004.png" id="7_jy8pa"]
+[ext_resource type="Texture2D" uid="uid://dgwubiyp5dx0u" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0005.png" id="8_a2bpn"]
+[ext_resource type="Texture2D" uid="uid://cpmkb0jaky181" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0006.png" id="9_rumwn"]
+[ext_resource type="Texture2D" uid="uid://cf5kd477ck78j" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0007.png" id="10_l0421"]
+[ext_resource type="Texture2D" uid="uid://cf5t05cxlk8qh" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0008.png" id="11_1totd"]
+[ext_resource type="Texture2D" uid="uid://c7ax7pwgmgh0o" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0009.png" id="12_qhoc0"]
+[ext_resource type="Texture2D" uid="uid://5cikbv240ko6" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0010.png" id="13_fanyf"]
+[ext_resource type="Texture2D" uid="uid://cg2dq50twb0xa" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0011.png" id="14_l1402"]
+[ext_resource type="Texture2D" uid="uid://b8aermvrex4p3" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0012.png" id="15_xd7vj"]
+[ext_resource type="Texture2D" uid="uid://0fqly2kykvv1" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0013.png" id="16_lgv3g"]
+[ext_resource type="Texture2D" uid="uid://d2iwvg7n6mecl" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0014.png" id="17_aj8hh"]
+[ext_resource type="Texture2D" uid="uid://bswh6i0ddygmj" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0015.png" id="18_p54ul"]
+[ext_resource type="Texture2D" uid="uid://cwn05lo0eoqfb" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0016.png" id="19_q2a1h"]
+[ext_resource type="Texture2D" uid="uid://cifopf6imyjcr" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0017.png" id="20_oyojl"]
+[ext_resource type="Texture2D" uid="uid://qm0cym5puepb" path="res://minijeux/ruee/Mobs/Anims/quilleframesA/0018.png" id="21_sjtm2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8fbi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bxubq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pqkti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_23u4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7fdfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jy8pa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a2bpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rumwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l0421")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1totd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qhoc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fanyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l1402")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xd7vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_lgv3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_aj8hh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_p54ul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_q2a1h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_oyojl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_sjtm2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uq66u"]
+size = Vector2(7.7000012, 5.0999985)
+
+[sub_resource type="Animation" id="Animation_cvf03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.027777776, 0.027777774)]
+}
+
+[sub_resource type="Animation" id="Animation_vdamv"]
+resource_name = "jump"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -7.3333335), Vector2(0, 0), Vector2(0, -7.666666), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.027777776, 0.027777774), Vector2(-0.028, 0.028), Vector2(0.027777776, 0.027777774)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uq66u"]
+_data = {
+&"RESET": SubResource("Animation_cvf03"),
+&"jump": SubResource("Animation_vdamv")
+}
+
+[node name="Giletjaune" type="CharacterBody2D" unique_id=169866924]
+scale = Vector2(10, 10)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_nbowk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1118632052]
+scale = Vector2(0.027777776, 0.027777774)
+sprite_frames = SubResource("SpriteFrames_u8fbi")
+autoplay = "default"
+frame_progress = 0.34259552
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1398264901]
+position = Vector2(-0.94999987, 11.849997)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_uq66u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822534134]
+libraries/ = SubResource("AnimationLibrary_uq66u")

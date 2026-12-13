@@ -2,52 +2,151 @@
 
 [ext_resource type="Script" uid="uid://koxivpxt3vbt" path="res://minijeux/ruee/ruee.gd" id="1_vdb14"]
 [ext_resource type="Script" uid="uid://lwuwrtsm8tsl" path="res://minijeux/ruee/spawner.gd" id="2_1t78a"]
+[ext_resource type="Texture2D" uid="uid://31vbsprmqji1" path="res://minijeux/ruee/macron.png" id="2_i1y4r"]
 [ext_resource type="Texture2D" uid="uid://dtx6vu78aqt6y" path="res://minijeux/ruee/rue.png" id="2_rjj3g"]
 [ext_resource type="Script" uid="uid://bpcdq0ip5cwkq" path="res://minijeux/ruee/clavier_manager.gd" id="2_vdb14"]
+[ext_resource type="PackedScene" uid="uid://db1k57pslhhos" path="res://minijeux/ruee/Mobs/neuilleA.tscn" id="4_hobyp"]
 [ext_resource type="PackedScene" uid="uid://cpilmuiashefr" path="res://minijeux/ruee/touche.tscn" id="4_rjj3g"]
+[ext_resource type="Texture2D" uid="uid://cl363dyvuqplt" path="res://minijeux/ruee/elysee.png" id="4_srsuu"]
+[ext_resource type="Script" uid="uid://dfmktl40gakev" path="res://minijeux/ruee/Mobs/goupe_ennemis.gd" id="5_5bk2m"]
+[ext_resource type="PackedScene" uid="uid://bbkbhf5784of5" path="res://minijeux/ruee/Mobs/neuilleB.tscn" id="5_86o87"]
+[ext_resource type="PackedScene" uid="uid://c1cndlu4jtl5l" path="res://minijeux/ruee/Mobs/quilleA.tscn" id="6_5bk2m"]
+[ext_resource type="PackedScene" uid="uid://y7hexm5uoqx6" path="res://minijeux/ruee/Mobs/quilleB.tscn" id="7_3hbrl"]
+[ext_resource type="PackedScene" uid="uid://w0rl0emayfhf" path="res://minijeux/ruee/Mobs/roueA.tscn" id="8_t25kk"]
+[ext_resource type="PackedScene" uid="uid://bsc2ng0dgieku" path="res://minijeux/ruee/Mobs/roueB.tscn" id="9_uxnoe"]
+[ext_resource type="Texture2D" uid="uid://ci5ddapipxtrr" path="res://minijeux/ruee/mains/1.png" id="12_3hbrl"]
+[ext_resource type="Texture2D" uid="uid://dub1pcxfcq06u" path="res://minijeux/ruee/mains/2.png" id="13_t25kk"]
+[ext_resource type="Texture2D" uid="uid://bfnqq7ib7bijq" path="res://minijeux/ruee/mains/3.png" id="14_uxnoe"]
+[ext_resource type="Script" uid="uid://bnkgtleljsyma" path="res://minijeux/ruee/main.gd" id="15_t25kk"]
+[ext_resource type="Script" uid="uid://dtvl8bbe5rbw6" path="res://minijeux/ruee/zone_fin.gd" id="16_uxnoe"]
+
+[sub_resource type="Resource" id="Resource_3hbrl"]
+script = ExtResource("5_5bk2m")
+mobs = Array[PackedScene]([ExtResource("4_hobyp")])
+metadata/_custom_type_script = "uid://dfmktl40gakev"
+
+[sub_resource type="Resource" id="Resource_t25kk"]
+script = ExtResource("5_5bk2m")
+mobs = Array[PackedScene]([ExtResource("4_hobyp"), ExtResource("5_86o87"), ExtResource("6_5bk2m")])
+metadata/_custom_type_script = "uid://dfmktl40gakev"
+
+[sub_resource type="Resource" id="Resource_uxnoe"]
+script = ExtResource("5_5bk2m")
+mobs = Array[PackedScene]([ExtResource("4_hobyp"), ExtResource("5_86o87"), ExtResource("6_5bk2m"), ExtResource("7_3hbrl"), ExtResource("8_t25kk"), ExtResource("9_uxnoe")])
+metadata/_custom_type_script = "uid://dfmktl40gakev"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3hbrl"]
+distance = -173.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hobyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_3hbrl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_t25kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_uxnoe")
+}],
+"loop": false,
+"name": &"grip",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_t25kk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(199.99998, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_uxnoe"]
+resource_name = "float"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.17668144, 0.43333334, 0.6666667, 0.9, 1.1333333, 1.1517547, 1.3666667, 1.5666667, 1.7666667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(131, 125), Vector2(139, 115), Vector2(139, 115), Vector2(162, 120), Vector2(176, 146), Vector2(181, 175), Vector2(161.99998, 183.00002), Vector2(161.99998, 183.00002), Vector2(139, 177), Vector2(130.99998, 161), Vector2(125.999985, 137.99998), Vector2(131, 125)]
+}
+
+[sub_resource type="Animation" id="Animation_i1y4r"]
+resource_name = "float_2"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.43333328, 0.6333333, 0.84824526, 0.8666667, 1.1, 1.3333333, 1.5666666, 1.8233186, 1.8333334, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(131, 125), Vector2(125.999985, 137.99998), Vector2(130.99998, 161), Vector2(139, 177), Vector2(161.99998, 183.00002), Vector2(161.99998, 183.00002), Vector2(181, 175), Vector2(176, 146), Vector2(162, 120), Vector2(139, 115), Vector2(139, 115), Vector2(131, 125)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i1y4r"]
+_data = {
+&"RESET": SubResource("Animation_t25kk"),
+&"float": SubResource("Animation_uxnoe"),
+&"float_2": SubResource("Animation_i1y4r")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i1y4r"]
+size = Vector2(376, 409)
 
 [node name="Main" type="Node2D" unique_id=1500633468]
+position = Vector2(-18, 3)
 script = ExtResource("1_vdb14")
+durees = [9.0, 12.0, 14]
+difficulte = 1
 
-[node name="Message" type="ColorRect" parent="." unique_id=1469465373]
-visible = false
-offset_left = -17.0
-offset_top = -17.0
-offset_right = 23.0
-offset_bottom = 23.0
-scale = Vector2(30.121656, 17.738443)
-color = Color(0, 0, 0, 1)
-
-[node name="Texte" type="Label" parent="Message" unique_id=860449286]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -23.784649
-offset_top = -10.190798
-offset_right = 341.21536
-offset_bottom = 38.809204
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.13661975, 0.35678858)
-text = "Stop them !"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Macron" type="Sprite2D" parent="." unique_id=411818260]
+position = Vector2(573.1111, 324.25)
+scale = Vector2(0.6171296, 0.6171296)
+texture = ExtResource("2_i1y4r")
 
 [node name="Rue" type="Sprite2D" parent="." unique_id=1164777535]
 position = Vector2(573.1111, 324.25)
 scale = Vector2(0.6171296, 0.6171296)
 texture = ExtResource("2_rjj3g")
 
-[node name="Spawner" type="Node2D" parent="." unique_id=1432300736]
-position = Vector2(-19, 423)
+[node name="Elysee" type="Sprite2D" parent="." unique_id=91328041]
+position = Vector2(982, 419)
+scale = Vector2(0.3200019, 0.33084354)
+texture = ExtResource("4_srsuu")
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1432300736 node_paths=PackedStringArray("zone_fin", "manager")]
+position = Vector2(-60, 463)
 script = ExtResource("2_1t78a")
-offset_y = 50.0
+groupes_difficulte = Array[ExtResource("5_5bk2m")]([SubResource("Resource_3hbrl"), SubResource("Resource_t25kk"), SubResource("Resource_uxnoe")])
+spawn_interval = 0.5
+offset_y = 120.0
+zone_fin = NodePath("../ZoneFin")
+manager = NodePath("..")
 
 [node name="Clavier Manager" type="Node2D" parent="." unique_id=983871375]
-position = Vector2(60, 263)
+position = Vector2(107.00001, 341)
+scale = Vector2(0.8260778, 0.8260778)
 script = ExtResource("2_vdb14")
 key_size = 80.0
 
@@ -228,3 +327,90 @@ key_size = 80.0
 position = Vector2(580, 240)
 physical_code = 77
 key_size = 80.0
+
+[node name="LimitesClavier" type="StaticBody2D" parent="." unique_id=2088045242]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LimitesClavier" unique_id=946706461]
+position = Vector2(404, 514)
+rotation = 3.1415925
+shape = SubResource("WorldBoundaryShape2D_3hbrl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesClavier" unique_id=1243344295]
+position = Vector2(413, 418)
+scale = Vector2(0.9466019, 1.0967742)
+shape = SubResource("WorldBoundaryShape2D_3hbrl")
+
+[node name="MainParent" type="Node2D" parent="." unique_id=712742323]
+position = Vector2(62, -51)
+
+[node name="Main" type="AnimatedSprite2D" parent="MainParent" unique_id=1596335331]
+position = Vector2(199.99998, 108)
+rotation = -3.1415925
+scale = Vector2(0.31999958, 0.31999958)
+sprite_frames = SubResource("SpriteFrames_hobyp")
+animation = &"grip"
+script = ExtResource("15_t25kk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainParent/Main" unique_id=938694332]
+libraries/ = SubResource("AnimationLibrary_i1y4r")
+autoplay = &"float"
+
+[node name="MainParent2" type="Node2D" parent="." unique_id=216279755]
+position = Vector2(787, -67)
+
+[node name="Main2" type="AnimatedSprite2D" parent="MainParent2" unique_id=2028249800]
+position = Vector2(199.99998, 108)
+scale = Vector2(0.32, -0.32)
+sprite_frames = SubResource("SpriteFrames_hobyp")
+animation = &"grip"
+script = ExtResource("15_t25kk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainParent2/Main2" unique_id=1110321690]
+libraries/ = SubResource("AnimationLibrary_i1y4r")
+autoplay = &"float_2"
+
+[node name="Message" type="ColorRect" parent="." unique_id=1469465373]
+visible = false
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 23.0
+offset_bottom = 23.0
+scale = Vector2(30.121656, 17.738443)
+color = Color(0, 0, 0, 1)
+
+[node name="Texte" type="Label" parent="Message" unique_id=860449286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.398384
+offset_top = -9.852549
+offset_right = 344.60162
+offset_bottom = 39.147453
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.115372576, 0.35678858)
+text = "Stop them from taking the country!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ZoneFin" type="Area2D" parent="." unique_id=2084115022]
+position = Vector2(-98, 4)
+scale = Vector2(0.8627602, 0.9877301)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("16_uxnoe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneFin" unique_id=2055352883]
+position = Vector2(1273.8187, 464.70184)
+shape = SubResource("RectangleShape2D_i1y4r")
+
+[connection signal="start_game" from="." to="Spawner" method="_on_main_start_game"]
+[connection signal="key_pressed" from="Clavier Manager" to="MainParent/Main" method="_on_clavier_manager_key_pressed"]
+[connection signal="key_pressed" from="Clavier Manager" to="MainParent2/Main2" method="_on_clavier_manager_key_pressed"]
+[connection signal="body_entered" from="ZoneFin" to="ZoneFin" method="_on_body_entered"]
+[connection signal="ennemi_entre" from="ZoneFin" to="." method="_on_zone_fin_ennemi_entre"]

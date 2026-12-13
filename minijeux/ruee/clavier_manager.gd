@@ -1,8 +1,9 @@
 @tool
 extends Node2D
-
+@export var max_keys := 3
+var pressed: Array = [] 
 const KEY_SCENE := preload("res://minijeux/ruee/touche.tscn")
-
+signal key_pressed 
 const ROWS := [
 	[KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0],
 	[KEY_Q, KEY_W, KEY_E, KEY_R, KEY_T, KEY_Y, KEY_U, KEY_I, KEY_O, KEY_P],
@@ -45,14 +46,29 @@ func get_area() -> Rect2:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and not event.echo:
-		var k = keys.get(event.physical_keycode)
-		if k:
-			if event.pressed:
-				k.press()
-			else:
-				k.release()
+		var code: int = event.physical_keycode
+		if not keys.has(code):
+			return
+		if event.pressed:
+			_press_key(code)
+		else:
+			_release_key(code)
+
+func _press_key(code: int) -> void:
+	key_pressed.emit()
+	if code in pressed:
+		return
+	if pressed.size() >= max_keys:
+		return                      # limit reached: ignore this press
+	pressed.append(code)
+	keys[code].press()
+
+func _release_key(code: int) -> void:
+	if code in pressed:             # only release keys that were actually active
+		pressed.erase(code)
+		keys[code].release()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		for k in keys.values():
-			k.release()
+		for code in pressed.duplicate():
+			_release_key(code)

@@ -10,7 +10,10 @@
 [ext_resource type="Script" uid="uid://dj43wucetwley" path="res://minijeux/question/canvas.gd" id="8_vfe44"]
 [ext_resource type="Script" uid="uid://o8sgah2uyhxw" path="res://minijeux/question/interestingness.gd" id="9_1ux0e"]
 [ext_resource type="FontFile" uid="uid://dph0qtmsxkusy" path="res://minijeux/question/fonts/MaziusDisplay-Regular.otf" id="10_bq751"]
-[ext_resource type="AudioStream" uid="uid://bc35r0v3a54n2" path="res://minijeux/question/musique/Weirdoware_LaQuestion_01.mp3" id="11_ajvat"]
+[ext_resource type="AudioStream" uid="uid://bnmhrmoliw5m3" path="res://minijeux/question/musique/Weirdoware_LaQuestion_slow.mp3" id="11_ajvat"]
+[ext_resource type="Script" uid="uid://cyhppjl5cdyn4" path="res://minijeux/question/music_picker.gd" id="12_mwp7o"]
+[ext_resource type="AudioStream" uid="uid://eai6uj05lbax" path="res://minijeux/question/musique/Weirdoware_LaQuestion_mid.mp3" id="13_nqwe4"]
+[ext_resource type="AudioStream" uid="uid://b4ee38051bxp6" path="res://minijeux/question/musique/Weirdoware_LaQuestion_fast.mp3" id="14_yrpyt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jhs7c"]
 shader = ExtResource("2_tnr03")
@@ -46,12 +49,13 @@ bg_color = Color(1, 1, 1, 1)
 
 [node name="Main" type="Node2D" unique_id=1500633468 node_paths=PackedStringArray("canvas", "hand", "gauge", "question")]
 script = ExtResource("1_tnr03")
-questions = Array[String](["How to end suffering ?"])
+questions = Array[String](["How to end suffering ?", "What is a man ?", "What does it mean to exist ?", "Are you free ?", "What makes you the same person you were yesterday ?", "Why is there something rather than nothing ?", "What is consciousness"])
 canvas = NodePath("Canvas")
 hand = NodePath("Main")
 gauge = NodePath("Interestingness")
 question = NodePath("CanvasLayer/Question")
 win_pixel_amount = 60000.0
+difficulte = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=543170705]
 material = SubResource("ShaderMaterial_jhs7c")
@@ -123,9 +127,11 @@ offset_top = 69.0
 offset_right = 459.0
 offset_bottom = 109.0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1154891686]
-stream = ExtResource("11_ajvat")
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1154891686 node_paths=PackedStringArray("manager")]
 autoplay = true
+script = ExtResource("12_mwp7o")
+manager = NodePath("..")
+musiques = Array[AudioStream]([ExtResource("11_ajvat"), ExtResource("13_nqwe4"), ExtResource("14_yrpyt")])
 
 [connection signal="drawn_count_update" from="Canvas" to="." method="_on_canvas_drawn_count_update"]
 [connection signal="drawn_count_update" from="Canvas" to="Interestingness" method="_on_canvas_drawn_count_update"]

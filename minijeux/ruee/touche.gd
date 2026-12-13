@@ -73,10 +73,8 @@ func _make_zone() -> void:
 
 func press() -> void:
 	shape.set_deferred("disabled", false)
-	rect.color = Color.CORNFLOWER_BLUE
-	for body in zone.get_overlapping_bodies():
-		if body.is_in_group("enemies"):
-			body.die()
+	rect.color = Color.RED
+	
 
 func release() -> void:
 	shape.set_deferred("disabled", true)
