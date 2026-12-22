@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dk26wg4u8128i" path="res://minijeux/dirt_board/sprites/board.png" id="3_dsh5f"]
 [ext_resource type="Texture2D" uid="uid://d1pq8w1nv1x10" path="res://minijeux/dirt_board/sprites/slingshot.png" id="4_1wya0"]
 [ext_resource type="Texture2D" uid="uid://16gu077bbi7v" path="res://minijeux/dirt_board/sprites/ball.png" id="5_f2n46"]
+[ext_resource type="Texture2D" uid="uid://vsw0gav5e5e0" path="res://minijeux/dirt_board/sprites/animated/slingshot001.png" id="5_vec6m"]
+[ext_resource type="Texture2D" uid="uid://bm788kplspc8" path="res://minijeux/dirt_board/sprites/animated/slingshot003.png" id="6_8nofl"]
+[ext_resource type="Texture2D" uid="uid://ba0l4eyrv3v7a" path="res://minijeux/dirt_board/sprites/animated/slingshot004.png" id="7_am1ey"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8smn"]
 size = Vector2(601, 374)
@@ -19,6 +22,20 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_vec6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8nofl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_am1ey")
+}],
+"loop": true,
+"name": &"shot",
 "speed": 5.0
 }]
 
@@ -62,8 +79,11 @@ scale = Vector2(0.555, 0.555)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="shot" unique_id=294713440]
 sprite_frames = SubResource("SpriteFrames_f2n46")
+animation = &"shot"
+frame_progress = 0.98149693
 
 [node name="Ball" type="Sprite2D" parent="shot" unique_id=1709467687]
+visible = false
 position = Vector2(3.6035156, -133.33344)
 scale = Vector2(1.8018018, 1.8018018)
 texture = ExtResource("5_f2n46")
