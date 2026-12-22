@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cok85xo7f6ivx"]
+
+[ext_resource type="Texture2D" uid="uid://2sn63dql6c6p" path="res://minijeux/dirt_board/temp/icon.svg" id="1_l7k61"]
+
+[node name="Ball" type="Node2D" unique_id=1825339190]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=173585335]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_l7k61")

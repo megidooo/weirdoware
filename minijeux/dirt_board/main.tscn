@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bsnbpv23nfrsb"]
+
+[ext_resource type="Script" uid="uid://v1oljl725blh" path="res://minijeux/dirt_board/dirt_board.gd" id="1_ud472"]
+[ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="2_u8smn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8smn"]
+size = Vector2(612, 355)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8smn"]
+
+[node name="main" type="Node2D" unique_id=623451734 node_paths=PackedStringArray("mouse")]
+script = ExtResource("1_ud472")
+mouse = NodePath("mouse")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=856084253]
+position = Vector2(264, 289)
+scale = Vector2(0.415, 0.415)
+texture = ExtResource("2_u8smn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=257388571]
+position = Vector2(600, 30)
+
+[node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=424386033]
+offset_left = -155.0
+offset_right = 462.0
+offset_bottom = 357.0
+color = Color(0.15686275, 0.4745098, 0.047058824, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1316277893]
+position = Vector2(155, 178.5)
+shape = SubResource("RectangleShape2D_u8smn")
+
+[node name="mouse" type="CharacterBody2D" parent="." unique_id=1689864594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mouse" unique_id=27482091]
+shape = SubResource("CircleShape2D_u8smn")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="body_shape_exited" from="Area2D" to="." method="_on_area_2d_body_shape_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="mouse_shape_entered" from="Area2D" to="." method="_on_area_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="Area2D" to="." method="_on_area_2d_mouse_shape_exited"]
