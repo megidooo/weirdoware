@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://chndcl2oyosqd"]
+
+[ext_resource type="Script" uid="uid://bkt2ow4fa3j55" path="res://minijeux/poop/poop.gd" id="1_euq16"]
+[ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="2_31ohi"]
+[ext_resource type="Texture2D" uid="uid://dys57ethouo0u" path="res://minijeux/poop/temp/ComfyUI_00007_.png" id="3_31ohi"]
+
+[sub_resource type="Curve2D" id="Curve2D_7omek"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 71.725, 100, 0, 0, 0, 0, 1000, 100)
+}
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_31ohi"]
+radius = 64.03298
+
+[node name="Main" type="Node2D" unique_id=1625733435 node_paths=PackedStringArray("Follow")]
+script = ExtResource("1_euq16")
+Follow = NodePath("Path2D/PathFollow2D")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1771381109]
+curve = SubResource("Curve2D_7omek")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=509449684]
+position = Vector2(71.725, 100)
+
+[node name="Icon" type="Sprite2D" parent="Path2D/PathFollow2D" unique_id=1139395640]
+position = Vector2(29.275002, -1)
+texture = ExtResource("2_31ohi")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=194498954]
+position = Vector2(571, 447.015)
+
+[node name="ComfyUi00007" type="Sprite2D" parent="Area2D" unique_id=495891582]
+scale = Vector2(0.325, 0.325)
+texture = ExtResource("3_31ohi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1064671335]
+position = Vector2(0, -128.945)
+shape = SubResource("CircleShape2D_31ohi")

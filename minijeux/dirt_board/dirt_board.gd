@@ -1,4 +1,4 @@
-extends Node2D
+extends MiniJeu
 
 var shot = false
 @export var mouse : CharacterBody2D
