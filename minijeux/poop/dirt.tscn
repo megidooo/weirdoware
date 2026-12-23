@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cpkb1gkyee0jb"]
+
+[ext_resource type="Script" uid="uid://jnou2gouxoi0" path="res://minijeux/poop/dirt.gd" id="1_mg6rh"]
+[ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="2_xopwv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7omek"]
+
+[node name="dirt" type="CharacterBody2D" unique_id=1834782301]
+script = ExtResource("1_mg6rh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=990665815]
+shape = SubResource("CircleShape2D_7omek")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2009936004]
+scale = Vector2(0.1328125, 1)
+texture = ExtResource("2_xopwv")

@@ -3,6 +3,7 @@ extends MiniJeu
 var shot = false
 @export var mouse : CharacterBody2D
 @export var cooldown : Timer
+@export var shot_anim : AnimatedSprite2D
 var cooldown_bool = false
 var obj = preload("res://minijeux/dirt_board/temp/ball.tscn")
 
@@ -23,14 +24,15 @@ func _input(event):
 		#print("bravo")
 	if event is InputEventMouseButton && shot == true && cooldown_bool == false:
 		print("touch to ", mouse.position)
-		var position = mouse.position 
-		var instance = obj.instantiate()
-		add_child(instance)
-		instance.position = position
+		shot_anim.play("shot")
+		position = mouse.position 
+		#var instance = obj.instantiate()
+		#add_child(instance)
+		#instance.position = position
 		#sprite2d = Sprite2D.new() 
 		cooldown.start()
 		cooldown_bool = true
-
+var position 
 
 func _on_area_2d_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	shot = true
@@ -47,6 +49,10 @@ func _on_cooldown_timeout() -> void:
 	print("OUEEE")
 	cooldown.stop()
 	cooldown_stop.emit()
+	var instance = obj.instantiate()
+	add_child(instance)
+	instance.position = position
 
 func stop_cooldown():
 	cooldown_bool = false
+	shot_anim.play("default")

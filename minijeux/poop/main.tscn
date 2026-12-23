@@ -13,9 +13,15 @@ point_count = 2
 [sub_resource type="CircleShape2D" id="CircleShape2D_31ohi"]
 radius = 64.03298
 
-[node name="Main" type="Node2D" unique_id=1625733435 node_paths=PackedStringArray("Follow")]
+[node name="Main" type="Node2D" unique_id=1625733435 node_paths=PackedStringArray("Follow", "pigeon")]
 script = ExtResource("1_euq16")
 Follow = NodePath("Path2D/PathFollow2D")
+pigeon = NodePath("Path2D/PathFollow2D/Icon")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1673514219]
+offset_right = 1151.0
+offset_bottom = 643.0
+color = Color(0.16470589, 0.6901961, 1, 1)
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1771381109]
 curve = SubResource("Curve2D_7omek")

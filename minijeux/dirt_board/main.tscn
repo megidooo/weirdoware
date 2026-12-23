@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsnbpv23nfrsb"]
 
 [ext_resource type="Script" uid="uid://v1oljl725blh" path="res://minijeux/dirt_board/dirt_board.gd" id="1_ud472"]
+[ext_resource type="Texture2D" uid="uid://ebhlg1ami6xt" path="res://minijeux/trouve le/motifs.png" id="2_8nofl"]
 [ext_resource type="Texture2D" uid="uid://b81fty742s844" path="res://icon.svg" id="2_u8smn"]
 [ext_resource type="Texture2D" uid="uid://dk26wg4u8128i" path="res://minijeux/dirt_board/sprites/board.png" id="3_dsh5f"]
 [ext_resource type="Texture2D" uid="uid://d1pq8w1nv1x10" path="res://minijeux/dirt_board/sprites/slingshot.png" id="4_1wya0"]
@@ -20,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_1wya0")
 }],
-"loop": true,
+"loop": false,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -34,15 +35,28 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_am1ey")
 }],
-"loop": true,
+"loop": false,
 "name": &"shot",
 "speed": 5.0
 }]
 
-[node name="main" type="Node2D" unique_id=623451734 node_paths=PackedStringArray("mouse", "cooldown")]
+[node name="main" type="Node2D" unique_id=623451734 node_paths=PackedStringArray("mouse", "cooldown", "shot_anim")]
 script = ExtResource("1_ud472")
 mouse = NodePath("mouse")
 cooldown = NodePath("cooldown")
+shot_anim = NodePath("shot/AnimatedSprite2D")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1412814446]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -17.0
+offset_top = -372.0
+offset_right = 1212.0
+offset_bottom = 708.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8nofl")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=856084253]
 visible = false
@@ -79,8 +93,6 @@ scale = Vector2(0.555, 0.555)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="shot" unique_id=294713440]
 sprite_frames = SubResource("SpriteFrames_f2n46")
-animation = &"shot"
-frame_progress = 0.98149693
 
 [node name="Ball" type="Sprite2D" parent="shot" unique_id=1709467687]
 visible = false
@@ -89,7 +101,7 @@ scale = Vector2(1.8018018, 1.8018018)
 texture = ExtResource("5_f2n46")
 
 [node name="cooldown" type="Timer" parent="." unique_id=1525481548]
-wait_time = 0.5
+wait_time = 0.3
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
